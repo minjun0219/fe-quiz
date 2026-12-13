@@ -243,7 +243,7 @@ fe-quiz/
 │   └── quiz-generation.md       # 자동 출제 워크플로 상세 설계
 ├── wrangler.jsonc               # Workers 설정 — env(preview/production)별 D1·vars
 ├── .dev.vars.example            # 서버 secrets 템플릿 (로컬 dev)
-├── .nvmrc                       # Node 22
+├── .nvmrc                       # Node 26
 ├── biome.json
 └── LICENSE                      # MIT
 ```

@@ -27,7 +27,7 @@
 패키지 매니저는 **pnpm**을 사용해요. `package.json`의 `packageManager` 필드가 명시되어 있어 corepack이 켜져 있으면 자동으로 잡힙니다.
 
 ```bash
-nvm use                            # .nvmrc 기준 Node 22
+nvm use                            # .nvmrc 기준 Node 26
 corepack enable                    # pnpm 자동 활성화 (최초 1회)
 pnpm install
 cp .dev.vars.example .dev.vars     # 서버 secrets (필요한 값만)
