@@ -1,4 +1,7 @@
-import { getPostHogServer } from "@/lib/posthog-server.server";
+import {
+  getPostHogServer,
+  SERVER_EVENT_PROPERTIES,
+} from "@/lib/posthog-server.server";
 
 /**
  * Workers용 경량 구조화 로거 — 구 pino 구현과 동일한 호출 계약을 유지한다:
@@ -117,6 +120,7 @@ function forwardToPostHog(args: unknown[], level: number): void {
         ? ctx.err
         : new Error(message ?? "log.error without message");
     posthog.captureException(error, undefined, {
+      ...SERVER_EVENT_PROPERTIES,
       log_level: level >= 60 ? "fatal" : "error",
       log_message: message,
     });

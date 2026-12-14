@@ -15,7 +15,7 @@ export type ClientPostHogConfig = {
  *
  * 공개 origin(`SITE_URL`)으로 들어온 요청에만 준다. Workers Builds PR 프리뷰
  * (`*.workers.dev`)는 같은 워커의 버전이라 production secret을 그대로 보는데,
- * 그 트래픽이 공용 PostHog 프로젝트(`minjun.dev`)에 섞이지 않게 막는다.
+ * 그 트래픽이 공용 PostHog 프로젝트(`minjun.kim`)에 섞이지 않게 막는다.
  */
 export function clientPostHogConfig(
   request: Request,
