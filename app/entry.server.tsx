@@ -8,25 +8,31 @@ import {
   captureServerError,
   flushPostHogServer,
 } from "@/lib/posthog-server.server";
+import { shouldReportServerError } from "@/lib/server-error-report";
 
 export const streamTimeout = 5_000;
 
 /**
  * loader/action/렌더에서 throw된 미처리 예외를 PostHog로 보낸다
  * (구 instrumentation.ts onRequestError의 대체 경로). RR가 abort된 요청도
- * 여기로 흘리므로 그건 노이즈라 건너뛴다.
+ * 여기로 흘리므로 그건 노이즈라 건너뛴다. 스캐너가 만드는 404·405 같은
+ * 4xx route error response도 건너뛴다(`shouldReportServerError`).
+ *
+ * PostHog에는 path·method가 붙는 `captureServerError`로 한 번만 보낸다.
+ * logger.error는 콘솔 기록만 남기도록 `skipPostHog`를 준다 — 안 주면 같은
+ * 에러가 PostHog에 두 번 들어간다.
  */
 export function handleError(
   error: unknown,
   { request }: { request: Request },
 ): void {
-  if (request.signal.aborted) {
+  if (request.signal.aborted || !shouldReportServerError(error)) {
     return;
   }
   captureServerError(error, request);
   waitUntil(flushPostHogServer());
   logger.error(
-    error instanceof Error ? error : { err: error },
+    { err: error, skipPostHog: true },
     "[entry.server] unhandled error",
   );
 }
