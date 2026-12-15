@@ -38,7 +38,7 @@ test.describe("공유 카드", () => {
         const el = new Image();
         el.onload = () => resolve(el);
         el.onerror = reject;
-        el.src = "/og.png";
+        el.src = "og.png"; // 페이지(/fe-quiz/) 기준 상대 경로
       });
       const canvas = document.createElement("canvas");
       canvas.width = img.width;

@@ -8,10 +8,10 @@ test.describe("smoke", () => {
       page.getByRole("heading", { name: /10문제만 풀어봐/ }),
     ).toBeVisible();
 
-    // 홈의 CTA는 난이도 선택 링크들. 기본(보통)은 `/play?level=normal` 로 이동.
+    // 홈의 CTA는 난이도 선택 링크들. 기본(보통)은 `/fe-quiz/play?level=normal` 로 이동.
     const cta = page.getByRole("link", { name: /보통/ });
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "/play?level=normal");
+    await expect(cta).toHaveAttribute("href", "/fe-quiz/play?level=normal");
   });
 
   test("home → /play loads first question and gates the next button", async ({
