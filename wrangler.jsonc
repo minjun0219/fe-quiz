@@ -29,11 +29,25 @@
     "enabled": true
   },
   "upload_source_maps": true,
+  // 정적 자산(build/client)을 /fe-quiz/ 아래에서 서빙한다. vite.config.ts 의 `base`와 같은 경로여야 한다.
+  // assets.base_path 는 Wrangler 4.148+ 와 @cloudflare/vite-plugin 1.72+ 가 필요하다.
+  "assets": {
+    "base_path": "/fe-quiz"
+  },
+  // minjun.kim/fe-quiz/ 아래에서 서빙한다. minjun.kim 은 개인 사이트(Custom Domain)와
+  // origin 을 함께 쓰고, zone route 는 그 앞에서 먼저 실행된다(minjun.kim repo 하위 앱 규칙).
+  // 옛 호스트 fe-quiz.minjun.dev 는 대시보드에서 붙이던 커스텀 도메인을 코드에 고정하고,
+  // 워커 엔트리가 경로째 minjun.kim/fe-quiz/ 로 301 한다(lib/legacy-redirect.ts).
+  "routes": [
+    { "pattern": "minjun.kim/fe-quiz", "zone_name": "minjun.kim" },
+    { "pattern": "minjun.kim/fe-quiz/*", "zone_name": "minjun.kim" },
+    { "pattern": "fe-quiz.minjun.dev", "custom_domain": true }
+  ],
   "vars": {
     "APP_ENV": "production",
-    // 커스텀 도메인 (2026-08-19 스위칭, workers.dev 라우트 비활성).
-    // 공유 URL·og:image·sitemap의 canonical origin.
-    "SITE_URL": "https://fe-quiz.minjun.dev",
+    // 공유 URL·og:image·sitemap의 canonical origin. 앱 경로(/fe-quiz)는
+    // lib/site.ts 의 BASE_PATH 가 붙인다 — 여기에는 origin 만 둔다.
+    "SITE_URL": "https://minjun.kim",
     "POSTHOG_HOST": "https://z.minjun.kim"
   },
   "d1_databases": [
@@ -46,6 +60,8 @@
   "env": {
     "preview": {
       "name": "fe-quiz-preview",
+      // routes 는 상속되므로 비워 둔다 — 프리뷰 워커가 minjun.kim 경로를 잡으면 안 된다.
+      "routes": [],
       "vars": {
         "APP_ENV": "preview",
         "SITE_URL": "https://fe-quiz-preview.minjun.workers.dev",

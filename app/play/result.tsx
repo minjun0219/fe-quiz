@@ -17,6 +17,7 @@ import {
 import type { Category } from "@/lib/question.schema";
 import type { QuizSubmitResponse } from "@/lib/quiz-submit.schema";
 import type { ShareCreateResponse } from "@/lib/share.schema";
+import { withBase } from "@/lib/site";
 
 interface Props {
   data: QuizSubmitResponse;
@@ -220,7 +221,7 @@ export default function Result({ data, level }: Props) {
     settleNickname(nicknameToSend);
     setShareStatus("creating");
     try {
-      const res = await fetch("/api/share", {
+      const res = await fetch(withBase("/api/share"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -324,7 +325,7 @@ export default function Result({ data, level }: Props) {
 
     (async () => {
       try {
-        const res = await fetch("/api/quiz/feedback", {
+        const res = await fetch(withBase("/api/quiz/feedback"), {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({

@@ -8,6 +8,7 @@ import type {
   QuizSubmitResponse,
   SubmittedAnswer,
 } from "@/lib/quiz-submit.schema";
+import { withBase } from "@/lib/site";
 import HintBuddy from "./hint-buddy";
 import Result from "./result";
 
@@ -212,7 +213,7 @@ export default function RoundRunner({ questions, level, replay }: Props) {
     });
     setPhase({ kind: "submitting" });
     try {
-      const res = await fetch("/api/quiz/submit", {
+      const res = await fetch(withBase("/api/quiz/submit"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

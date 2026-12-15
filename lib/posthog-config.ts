@@ -5,9 +5,11 @@ export const POSTHOG_META = {
   uiHost: "posthog-ui-host",
 } as const;
 
+import { withBase } from "@/lib/site";
+
 export type PostHogConfig = {
   key: string;
-  /** 이벤트 수집 엔드포인트. 없으면 같은 오리진 `/ingest` 프록시(workers/app.ts). */
+  /** 이벤트 수집 엔드포인트. 없으면 같은 오리진 `/fe-quiz/ingest` 프록시(workers/app.ts). */
   apiHost: string;
   /** PostHog UI/툴바 도메인 — ingest 도메인과 다르다. */
   uiHost: string;
@@ -36,7 +38,7 @@ export function getPostHogConfig(): PostHogConfig | null {
     cached = key
       ? {
           key,
-          apiHost: host ?? "/ingest",
+          apiHost: host ?? withBase("/ingest"),
           uiHost: read(POSTHOG_META.uiHost) ?? deriveUiHost(host),
         }
       : null;

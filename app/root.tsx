@@ -16,6 +16,7 @@ import { clientPostHogConfig } from "@/lib/posthog-config.server";
 import { resolveSiteUrl } from "@/lib/site-url.server";
 import type { Route } from "./+types/root";
 import "./app.css";
+import { withBase } from "@/lib/site";
 
 /**
  * meta()는 클라이언트 내비게이션에서도 실행되므로 env 접근은 loader에서
@@ -26,7 +27,9 @@ export function loader({ request }: Route.LoaderArgs) {
   const siteUrl = resolveSiteUrl(request);
   return {
     siteUrl,
-    ogImageUrl: new URL("/og.png", siteUrl).toString(),
+    // 앱 루트의 절대 URL(끝 슬래시). siteUrl은 origin이다.
+    appUrl: new URL(withBase("/"), siteUrl).toString(),
+    ogImageUrl: new URL(withBase("/og.png"), siteUrl).toString(),
     posthog: clientPostHogConfig(request),
   };
 }
@@ -52,7 +55,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
   { property: "og:site_name", content: "FE 퀴즈" },
   ...(loaderData
     ? [
-        { property: "og:url", content: loaderData.siteUrl },
+        { property: "og:url", content: loaderData.appUrl },
         { property: "og:image", content: loaderData.ogImageUrl },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -80,7 +83,7 @@ const FONT_ORIGIN = "https://s.minjun.dev";
 const PRETENDARD_CSS = `${FONT_ORIGIN}/pretendard/variable/pretendardvariable-dynamic-subset.css`;
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon.ico" },
+  { rel: "icon", href: withBase("/favicon.ico") },
   // 폰트 파일은 CORS로 받으므로 preconnect에도 crossOrigin이 붙어야 연결이
   // 재사용된다 — 없으면 non-CORS 연결만 미리 열려 헛돈다.
   {

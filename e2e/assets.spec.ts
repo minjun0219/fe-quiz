@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
  */
 test.describe("공유 카드", () => {
   test("/og.png가 1200x630 PNG로 나온다", async ({ request }) => {
-    const res = await request.get("/og.png");
+    const res = await request.get("og.png");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/png");
 
@@ -32,13 +32,13 @@ test.describe("공유 카드", () => {
     //
     // 네 귀퉁이가 **서로 같고 불투명**한지만 본다. 팔레트가 바뀌어도 안 깨지고,
     // 안 칠해진 영역은 알파 0으로 남으므로 그 회귀는 확실히 잡힌다.
-    await page.goto("/");
+    await page.goto("./");
     const corners = await page.evaluate(async () => {
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
         const el = new Image();
         el.onload = () => resolve(el);
         el.onerror = reject;
-        el.src = "/og.png";
+        el.src = "og.png"; // 페이지(/fe-quiz/) 기준 상대 경로
       });
       const canvas = document.createElement("canvas");
       canvas.width = img.width;
@@ -69,7 +69,7 @@ test.describe("공유 카드", () => {
     page,
     request,
   }) => {
-    await page.goto("/");
+    await page.goto("./");
     const ogImage = await page
       .locator('meta[property="og:image"]')
       .getAttribute("content");
@@ -100,7 +100,7 @@ test.describe("웹폰트", () => {
       }
     });
 
-    await page.goto("/");
+    await page.goto("./");
 
     // `document.fonts.check()`는 **매칭되는 FontFace가 하나도 없어도 true**를
     // 준다(폴백으로 렌더 가능하다는 뜻이라). 폰트를 통째로 막고 실측해 확인했다

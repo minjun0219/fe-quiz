@@ -13,7 +13,7 @@ test.describe("라운드 커서", () => {
   test("다음을 누르면 URL 커서가 따라오고, 첫 문항은 q 없는 정규형", async ({
     page,
   }) => {
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await expect(page).not.toHaveURL(/[?&]q=/);
     await expectIndex(page, 1);
 
@@ -25,7 +25,7 @@ test.describe("라운드 커서", () => {
   test("브라우저 뒤로가기가 라운드를 벗어나지 않고 이전 문항으로 간다", async ({
     page,
   }) => {
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     const first = await page.locator("main legend").innerText();
     await answerAndAdvance(page);
 
@@ -41,7 +41,7 @@ test.describe("라운드 커서", () => {
   test("← 이전 직후의 뒤로가기가 방금 떠난 문항으로 되돌아가지 않는다", async ({
     page,
   }) => {
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await answerAndAdvance(page);
     await answerAndAdvance(page);
     await expectIndex(page, 3);
@@ -59,7 +59,7 @@ test.describe("라운드 커서", () => {
       test(`?q=${q} → 첫 문항으로 클램프되고 URL도 정규화`, async ({
         page,
       }) => {
-        await page.goto(`/play?level=normal&q=${q}`);
+        await page.goto(`play?level=normal&q=${q}`);
         await expectIndex(page, 1);
         await expect(page).not.toHaveURL(/[?&]q=/);
       });
@@ -67,7 +67,7 @@ test.describe("라운드 커서", () => {
   });
 
   test("첫 문항에서는 이전 버튼이 없다", async ({ page }) => {
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await expect(page.getByRole("button", { name: /이전/ })).toHaveCount(0);
   });
 });

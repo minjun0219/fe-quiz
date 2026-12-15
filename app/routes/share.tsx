@@ -12,6 +12,7 @@ import { renderFeedbackInline } from "@/lib/feedback-render";
 import { ANONYMOUS_LABEL } from "@/lib/nickname";
 import type { Category } from "@/lib/question.schema";
 import { getRoundStanding, getShareById } from "@/lib/share-store.server";
+import { withBase } from "@/lib/site";
 import { resolveSiteUrl } from "@/lib/site-url.server";
 import { describeStanding } from "@/lib/standing";
 import type { Route } from "./+types/share";
@@ -41,7 +42,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     share,
     // 점수판은 실패해도 null — 결과 페이지 자체는 떠야 한다.
     standing: await getRoundStanding(share),
-    ogImageUrl: new URL(`/r/${params.slug}/og.png`, siteUrl).toString(),
+    ogImageUrl: new URL(
+      withBase(`/r/${params.slug}/og.png`),
+      siteUrl,
+    ).toString(),
   };
 }
 

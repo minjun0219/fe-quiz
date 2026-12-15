@@ -8,7 +8,7 @@ import { MOCK_FEEDBACK, mockFeedback, playThroughRound } from "./helpers";
 test.describe("결과 화면", () => {
   test("라운드를 끝내면 진단·점수·카테고리별이 나온다", async ({ page }) => {
     await mockFeedback(page);
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await playThroughRound(page);
 
     // 채점 결과: "N / M (P%)"
@@ -29,7 +29,7 @@ test.describe("결과 화면", () => {
     await page.route("**/api/quiz/feedback", (route) =>
       route.fulfill({ status: 503, body: '{"error":"unavailable"}' }),
     );
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await playThroughRound(page);
 
     await expect(
@@ -40,7 +40,7 @@ test.describe("결과 화면", () => {
   test("@live 실제 피드백이 스트리밍된다", async ({ page }) => {
     // 유일하게 Anthropic을 실제로 부르는 테스트다. 나머지는 전부 모킹해서
     // 재시도가 rate limit(분당 5)에 걸리지 않게 한다.
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await playThroughRound(page);
 
     const card = page.locator("section", { hasText: "누룽지의 한마디" });
