@@ -15,6 +15,7 @@ import {
  * Workers Logs(observability)로 수집되므로 그걸로 충분하다.
  *
  * error/fatal은 pino 시절과 동일하게 PostHog captureException으로도 전달.
+ * 호출부가 이미 PostHog로 보냈으면 ctx에 `skipPostHog: true`를 넣어 콘솔에만 남긴다.
  */
 
 type Level = "trace" | "debug" | "info" | "warn" | "error" | "fatal";
@@ -109,7 +110,12 @@ function forwardToPostHog(args: unknown[], level: number): void {
     const isCtx = !isError && typeof first === "object" && first !== null;
     const ctx = (isCtx ? (first as Record<string, unknown>) : {}) as {
       err?: unknown;
+      skipPostHog?: unknown;
     };
+    // 호출부가 이미 PostHog로 보낸 에러는 다시 보내지 않는다.
+    if (ctx.skipPostHog === true) {
+      return;
+    }
     const message = (isCtx || isError ? args[1] : args[0]) as
       | string
       | undefined;
