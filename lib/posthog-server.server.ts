@@ -9,6 +9,13 @@ let cached: PostHog | null = null;
 const DEFAULT_HOST = "https://us.i.posthog.com";
 
 /**
+ * 서버 이벤트에 붙이는 공통 property. PostHog 프로젝트(`minjun.kim`)를
+ * cf-workers 워커·다른 개인 사이트와 같이 쓰는데, 서버 이벤트에는 `$host` 가
+ * 없어서 `worker` 로 가른다 (cf-workers 와 같은 축).
+ */
+export const SERVER_EVENT_PROPERTIES = { worker: "fe-quiz" } as const;
+
+/**
  * 서버용 PostHog 클라이언트 (싱글턴).
  *
  * 키(`POSTHOG_KEY`)가 없으면 `null`을 반환하므로 호출 측에서 옵셔널
@@ -71,6 +78,7 @@ export function captureServerError(err: unknown, request: Request): void {
     err instanceof Error ? err : new Error(String(err)),
     distinctId ?? undefined,
     {
+      ...SERVER_EVENT_PROPERTIES,
       path: url.pathname,
       method: request.method,
     },
