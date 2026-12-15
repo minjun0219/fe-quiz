@@ -5,7 +5,7 @@ name: E2E (deployed)
 # CORS, OG 이미지, 자산 경로)이 실제로 있었기 때문이다.
 #
 #   PR      → 그 PR의 Workers Builds 프리뷰 URL
-#   main    → 프로덕션 (fe-quiz.minjun.dev)
+#   main    → 프로덕션 (minjun.kim/fe-quiz)
 #
 # 쓰기 테스트(공유 생성)도 배포 대상에서 돌린다 — 이 프로젝트에서 가장 크게
 # 터진 사고가 정확히 쓰기 경로였고 배포에서만 보였다. 대신 만든 row는 잡 끝에
@@ -83,7 +83,7 @@ jobs:
           fi
 
           if [ "${{ github.event_name }}" = "push" ]; then
-            url="https://fe-quiz.minjun.dev"
+            url="https://minjun.kim"
           else
             # 출력 요약에 두 URL이 들어 있다:
             #   Preview URL:       https://<version-id>-fe-quiz.…  ← 이 커밋의 빌드에 고정

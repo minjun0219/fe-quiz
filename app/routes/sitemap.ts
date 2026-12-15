@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/site";
 import { resolveSiteUrl } from "@/lib/site-url.server";
 import type { Route } from "./+types/sitemap";
 
@@ -7,10 +8,14 @@ import type { Route } from "./+types/sitemap";
  * base URL은 wrangler.jsonc env별 `SITE_URL` var에서.
  */
 export function loader({ request }: Route.LoaderArgs) {
-  const base = resolveSiteUrl(request);
+  const origin = resolveSiteUrl(request);
   const urls = [
-    { loc: base, changefreq: "monthly", priority: "1" },
-    { loc: `${base}/play`, changefreq: "weekly", priority: "0.8" },
+    { loc: `${origin}${withBase("/")}`, changefreq: "monthly", priority: "1" },
+    {
+      loc: `${origin}${withBase("/play")}`,
+      changefreq: "weekly",
+      priority: "0.8",
+    },
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

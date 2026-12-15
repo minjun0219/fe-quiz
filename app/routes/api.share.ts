@@ -10,6 +10,7 @@ import {
   type ShareCreateResponse,
 } from "@/lib/share.schema";
 import { createShare } from "@/lib/share-store.server";
+import { withBase } from "@/lib/site";
 import type { Route } from "./+types/api.share";
 
 const ALLOWED_PROTOS = new Set(["http", "https"]);
@@ -168,7 +169,7 @@ export async function action({ request }: Route.ActionArgs) {
   // "https://x.com/" doesn't yield "https://x.com//r/abc".
   const response: ShareCreateResponse = {
     slug,
-    url: new URL(`/r/${slug}`, siteUrl(request)).toString(),
+    url: new URL(withBase(`/r/${slug}`), siteUrl(request)).toString(),
   };
   return Response.json(response);
 }

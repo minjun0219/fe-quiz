@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import type { HintResponse } from "@/lib/hint.schema";
 import { MIN_NUDGE_AT_MS } from "@/lib/hint-policy";
+import { withBase } from "@/lib/site";
 
 /**
  * 구석에 상주하는 캐릭터. 헤매는 것 같으면 뱃지와 작은 움직임으로만 알린다 —
@@ -72,7 +73,7 @@ export default function HintBuddy({
   const probe = useCallback(async (id: string): Promise<Entry | null> => {
     const { changeCount: cc, isRevisit: revisit } = latestRef.current;
     try {
-      const res = await fetch("/api/quiz/hint", {
+      const res = await fetch(withBase("/api/quiz/hint"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

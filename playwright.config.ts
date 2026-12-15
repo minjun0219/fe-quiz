@@ -5,7 +5,10 @@ const PORT = Number.isNaN(PARSED_PORT) ? 3000 : PARSED_PORT;
 // E2E_BASE_URL이 있으면 로컬 서버를 띄우지 않고 그 배포를 직접 검증한다.
 // 예: E2E_BASE_URL=https://fe-quiz-preview.minjun.workers.dev pnpm test:e2e
 const REMOTE_URL = process.env.E2E_BASE_URL;
-const BASE_URL = REMOTE_URL ?? `http://localhost:${PORT}`;
+const ORIGIN = REMOTE_URL ?? `http://localhost:${PORT}`;
+// 앱은 /fe-quiz/ 아래에 있다(lib/site.ts). 테스트는 base 기준 상대 경로
+// (`play?level=normal`, `og.png`)로 쓴다 — `/play`처럼 쓰면 base가 떨어진다.
+const BASE_URL = `${ORIGIN.replace(/\/$/, "")}/fe-quiz/`;
 
 export default defineConfig({
   testDir: "./e2e",

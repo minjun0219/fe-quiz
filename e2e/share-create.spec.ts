@@ -17,7 +17,7 @@ test.describe("공유 생성", () => {
   }) => {
     // 이 텍스트가 그대로 shares.feedback에 저장된다 — 정리는 이걸 보고 한다.
     await mockFeedback(page, `${E2E_MARKER} e2e가 만든 결과입니다.`);
-    await page.goto("/play?level=normal");
+    await page.goto("play?level=normal");
     await playThroughRound(page);
 
     await page.getByRole("button", { name: /친구한테 보내기/ }).click();

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("smoke", () => {
   test("home renders heading and level CTAs", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("./");
 
     await expect(
       page.getByRole("heading", { name: /10문제만 풀어봐/ }),
@@ -17,7 +17,7 @@ test.describe("smoke", () => {
   test("home → /play loads first question and gates the next button", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("./");
     await page.getByRole("link", { name: /보통/ }).click();
 
     await expect(page).toHaveURL(/\/play\?level=normal/);
