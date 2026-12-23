@@ -37,6 +37,8 @@ export function initPostHog(): void {
     person_profiles: "identified_only",
     capture_pageview: false, // 라우트 변경 직접 감지 (아래 PageviewTracker)
     capture_pageleave: true,
+    // 프로젝트 설정은 꺼져 있어 코드에서 켠다. 측정 코드는 SDK가 실행 때 프록시에서 받는다.
+    capture_performance: { web_vitals: true },
     session_recording: {
       maskAllInputs: true,
       maskTextSelector: "[data-ph-mask]",
