@@ -76,18 +76,20 @@ export function captureServerError(err: unknown, request: Request): void {
   const url = new URL(request.url);
   posthog.captureException(
     err instanceof Error ? err : new Error(String(err)),
-    distinctId ?? undefined,
     {
-      ...SERVER_EVENT_PROPERTIES,
-      path: url.pathname,
-      method: request.method,
+      distinctId: distinctId ?? undefined,
+      properties: {
+        ...SERVER_EVENT_PROPERTIES,
+        path: url.pathname,
+        method: request.method,
+      },
     },
   );
 }
 
 /**
- * `ctx.waitUntil()`에 실어 안전하게 부르도록 한 flush 래퍼. 네트워크/PostHog
- * 장애로 `flush()`가 reject되면 unhandled rejection이 뜨므로 조용히 삼킨다.
+ * `ctx.waitUntil()`에 실어 안전하게 부르도록 한 flush 래퍼. 전송 실패는 posthog-node
+ * 6부터 reject가 아니라 SDK 경고 로그로 남는다. 그 밖의 예외만 여기서 삼킨다.
  */
 export async function flushPostHogServer(): Promise<void> {
   const posthog = getPostHogServer();
