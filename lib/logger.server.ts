@@ -125,10 +125,12 @@ function forwardToPostHog(args: unknown[], level: number): void {
       : ctx.err instanceof Error
         ? ctx.err
         : new Error(message ?? "log.error without message");
-    posthog.captureException(error, undefined, {
-      ...SERVER_EVENT_PROPERTIES,
-      log_level: level >= 60 ? "fatal" : "error",
-      log_message: message,
+    posthog.captureException(error, {
+      properties: {
+        ...SERVER_EVENT_PROPERTIES,
+        log_level: level >= 60 ? "fatal" : "error",
+        log_message: message,
+      },
     });
   } catch {
     // 로그 forwarding 실패는 silently 무시.
